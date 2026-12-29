@@ -211,7 +211,7 @@ private fun StoryPreview(text: String, startColor: Int, endColor: Int, textColor
             text = text.ifBlank { "متن استوری شما" }, color = Color(textColor), fontSize = (textSize / 3.2f).sp,
             fontWeight = if (fontStyle == "Bold") FontWeight.Bold else FontWeight.Normal,
             fontFamily = when(fontStyle) { "Serif" -> androidx.compose.ui.text.font.FontFamily.Serif; "Monospace" -> androidx.compose.ui.text.font.FontFamily.Monospace; else -> androidx.compose.ui.text.font.FontFamily.SansSerif },
-            textAlign = when(alignment) { "چپ" -> TextAlign.Start; "راست" -> TextAlign.End; else -> TextAlign.Center },
+            textAlign = when(alignment) { "چپ" -> TextAlign.End; "راست" -> TextAlign.Start; else -> TextAlign.Center },
             modifier = Modifier.fillMaxWidth(), lineHeight = (textSize / 2.5f).sp
         )
     }
