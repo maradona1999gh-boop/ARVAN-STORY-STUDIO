@@ -55,7 +55,7 @@ object StoryRenderer {
             }
             val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = textColor
-                textSize = textSize
+                this.textSize = textSize
                 typeface = typeface
                 if (shadow) setShadowLayer(12f, 0f, 5f, 0x99000000.toInt())
             }
