@@ -19,6 +19,11 @@ data class FrameOption(val id: String, val title: String)
 object FontCatalog {
     val options = listOf(
         FontOption("vazirmatn", "وزیرمتن", "Vazirmatn", "مدرن", R.font.vazirmatn),
+        FontOption("sahel", "ساحل", "Sahel", "مدرن", R.font.sahel),
+        FontOption("samim", "صمیم", "Samim", "دوستانه", R.font.samim),
+        FontOption("shabnam", "شبنم", "Shabnam", "گرد", R.font.shabnam),
+        FontOption("gandom", "گندم", "Gandom", "سریف", R.font.gandom),
+        FontOption("tanha", "تنها", "Tanha", "مدرن", R.font.tanha),
         FontOption("estedad", "استعداد", "Estedad", "مدرن", R.font.estedad),
         FontOption("parastoo", "پرستو", "Parastoo", "سریف", R.font.parastoo),
         FontOption("lalezar", "لاله‌زار", "Lalezar", "نمایشی", R.font.lalezar),
