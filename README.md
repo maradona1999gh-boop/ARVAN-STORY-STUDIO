@@ -8,7 +8,7 @@ An offline Android typography studio focused on Persian and Arabic story text.
 - Dark navy / purple visual design.
 - Persian, Arabic, and English text entry with RTL-aware rendering.
 - Live text preview on story, portrait-post, and square canvases.
-- A bundled catalog of 25 Persian/Arabic typeface families, searchable by name.
+- A bundled catalog of 30 Persian/Arabic typeface families, searchable by name.
 - Font favorites stored locally on the device.
 - Decorative text frames: soft card, rounded, capsule, double-line, underline, dashed, corner brackets, cut-corner, ribbon, tag, and neon.
 - Text size, alignment, color, shadow, and outline controls.
@@ -23,9 +23,9 @@ This application is intentionally a typography and text-design tool. Photo impor
 
 ## Fonts and licensing
 
-The build workflow downloads 25 font families from the official Google Fonts repository at a pinned commit. Their SIL Open Font License texts are copied into `licenses/fonts/` in the build workspace. The font binaries are packaged into the APK, so users can use the installed application without an Internet connection. The app does not download fonts at runtime.
+The build workflow downloads 30 font families from the official Google Fonts repository at a pinned commit. Their SIL Open Font License texts are copied into `licenses/fonts/` in the build workspace. The font binaries are packaged into the APK, so users can use the installed application without an Internet connection. The app does not download fonts at runtime.
 
-The font families currently included are: Vazirmatn, Estedad, Parastoo, Lalezar, Jomhuria, Amiri, Harmattan, Lateef, Aref Ruqaa, Markazi Text, Mirza, Reem Kufi, Rakkas, Scheherazade New, Cairo, El Messiri, Changa, Baloo Bhaijaan 2, Readex Pro, Alexandria, Noto Sans Arabic, Noto Naskh Arabic, Noto Kufi Arabic, IBM Plex Sans Arabic, and Tajawal.
+The font families currently included are: Vazirmatn, Sahel, Samim, Shabnam, Gandom, Tanha, Estedad, Parastoo, Lalezar, Jomhuria, Amiri, Harmattan, Lateef, Aref Ruqaa, Markazi Text, Mirza, Reem Kufi, Rakkas, Scheherazade New, Cairo, El Messiri, Changa, Baloo Bhaijaan 2, Readex Pro, Alexandria, Noto Sans Arabic, Noto Naskh Arabic, Noto Kufi Arabic, IBM Plex Sans Arabic, and Tajawal.
 
 ## Privacy and offline behavior
 
