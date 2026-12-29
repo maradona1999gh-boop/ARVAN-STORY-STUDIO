@@ -99,7 +99,7 @@ object StoryRenderer {
         val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             this.color = color
             alpha = 32
-            style = Paint.Style.FILL
+            this.style = Paint.Style.FILL
         }
         when (style) {
             "underline" -> canvas.drawLine(rect.left + rect.width() * 0.2f, rect.bottom + 12f, rect.right - rect.width() * 0.2f, rect.bottom + 12f, paint)
