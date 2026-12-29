@@ -14,7 +14,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,6 +29,47 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.13"
+
+      # Fonts are downloaded from the official Google Fonts repository at a pinned commit.
+      # The APK contains the font files, so the installed app remains fully offline.
+      - name: Bundle open-source Persian and Arabic fonts
+        shell: bash
+        run: |
+          set -euo pipefail
+          FONT_REF="d50d12f162efc7bde4ce60f64b03949c56c9f317"
+          mkdir -p app/src/main/res/font licenses/fonts
+          while IFS='|' read -r resource family file; do
+            echo "Downloading $family"
+            curl --fail --silent --show-error --location "https://raw.githubusercontent.com/google/fonts/${FONT_REF}/ofl/${family}/${file}" -o "app/src/main/res/font/${resource}.ttf"
+            curl --fail --silent --show-error --location "https://raw.githubusercontent.com/google/fonts/${FONT_REF}/ofl/${family}/OFL.txt" -o "licenses/fonts/${resource}-OFL.txt"
+            test -s "app/src/main/res/font/${resource}.ttf"
+          done <<'FONTS'
+          vazirmatn|vazirmatn|Vazirmatn[wght].ttf
+          estedad|estedad|Estedad[wght].ttf
+          parastoo|parastoo|Parastoo[wght].ttf
+          lalezar|lalezar|Lalezar-Regular.ttf
+          jomhuria|jomhuria|Jomhuria-Regular.ttf
+          amiri|amiri|Amiri-Regular.ttf
+          harmattan|harmattan|Harmattan-Regular.ttf
+          lateef|lateef|Lateef-Regular.ttf
+          aref_ruqaa|arefruqaa|ArefRuqaa-Regular.ttf
+          markazi_text|markazitext|MarkaziText[wght].ttf
+          mirza|mirza|Mirza-Regular.ttf
+          reem_kufi|reemkufi|ReemKufi[wght].ttf
+          rakkas|rakkas|Rakkas-Regular.ttf
+          scheherazade_new|scheherazadenew|ScheherazadeNew-Regular.ttf
+          cairo|cairo|Cairo[slnt,wght].ttf
+          el_messiri|elmessiri|ElMessiri[wght].ttf
+          changa|changa|Changa[wght].ttf
+          baloo_bhaijaan2|baloobhaijaan2|BalooBhaijaan2[wght].ttf
+          readex_pro|readexpro|ReadexPro[HEXP,wght].ttf
+          alexandria|alexandria|Alexandria[wght].ttf
+          noto_sans_arabic|notosansarabic|NotoSansArabic[wdth,wght].ttf
+          noto_naskh_arabic|notonaskharabic|NotoNaskhArabic[wght].ttf
+          noto_kufi_arabic|notokufiarabic|NotoKufiArabic[wght].ttf
+          ibm_plex_sans_arabic|ibmplexsansarabic|IBMPlexSansArabic-Regular.ttf
+          tajawal|tajawal|Tajawal-Regular.ttf
+          FONTS
 
       - name: Build debug APK
         run: gradle assembleDebug
