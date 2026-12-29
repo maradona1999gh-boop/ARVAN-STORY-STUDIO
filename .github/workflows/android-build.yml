@@ -40,8 +40,8 @@ jobs:
           mkdir -p app/src/main/res/font licenses/fonts
           while IFS='|' read -r resource family file; do
             echo "Downloading $family"
-            curl --fail --silent --show-error --location "https://raw.githubusercontent.com/google/fonts/${FONT_REF}/ofl/${family}/${file}" -o "app/src/main/res/font/${resource}.ttf"
-            curl --fail --silent --show-error --location "https://raw.githubusercontent.com/google/fonts/${FONT_REF}/ofl/${family}/OFL.txt" -o "licenses/fonts/${resource}-OFL.txt"
+            curl --globoff --fail --silent --show-error --location "https://raw.githubusercontent.com/google/fonts/${FONT_REF}/ofl/${family}/${file}" -o "app/src/main/res/font/${resource}.ttf"
+            curl --globoff --fail --silent --show-error --location "https://raw.githubusercontent.com/google/fonts/${FONT_REF}/ofl/${family}/OFL.txt" -o "licenses/fonts/${resource}-OFL.txt"
             test -s "app/src/main/res/font/${resource}.ttf"
           done <<'FONTS'
           vazirmatn|vazirmatn|Vazirmatn[wght].ttf
