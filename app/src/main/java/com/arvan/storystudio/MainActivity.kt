@@ -92,7 +92,7 @@ private fun StoryStudioApp() {
             (fontSearch.isBlank() || it.name.contains(fontSearch, true) || it.nameFa.contains(fontSearch))
     }
 
-    LaunchedEffect(text, startColor, endColor, textColor, frameColor, textSize, framePadding, fontId, alignment, frameStyle, shadow, outline, selectedPreset, favorites.size) {
+    LaunchedEffect(text, startColor, endColor, textColor, frameColor, textSize, framePadding, fontId, alignment, frameStyle, shadow, outline, selectedPreset, favorites.toList()) {
         prefs.edit()
             .putString("text", text).putInt("start", startColor).putInt("end", endColor)
             .putInt("textColor", textColor).putInt("frameColor", frameColor)
