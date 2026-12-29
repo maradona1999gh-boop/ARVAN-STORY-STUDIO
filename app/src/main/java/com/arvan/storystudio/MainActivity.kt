@@ -93,13 +93,13 @@ private fun StoryStudioApp() {
         }
     }
 
-    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/png")) { uri ->
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("image/*")) { uri ->
         if (uri != null) scope.launch {
             status = "در حال آماده‌سازی خروجی..."
             val bitmap = withContext(Dispatchers.Default) {
                 StoryRenderer.render(
                     preset.width, preset.height, text, startColor, endColor, textColor,
-                    textSize * preset.width / 420f, fontStyle, alignment, shadow, outline, importedBitmap
+                    textSize * preset.width / 1344f, fontStyle, alignment, shadow, outline, importedBitmap
                 )
             }
             val success = withContext(Dispatchers.IO) {
