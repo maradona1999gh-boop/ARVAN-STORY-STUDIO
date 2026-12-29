@@ -37,11 +37,11 @@ jobs:
         run: |
           set -euo pipefail
           FONT_REF="d50d12f162efc7bde4ce60f64b03949c56c9f317"
-          mkdir -p app/src/main/res/font licenses/fonts
+          mkdir -p app/src/main/res/font app/src/main/assets/font-licenses licenses/fonts
           while IFS='|' read -r resource family file; do
             echo "Downloading $family"
             curl --globoff --fail --silent --show-error --location "https://raw.githubusercontent.com/google/fonts/${FONT_REF}/ofl/${family}/${file}" -o "app/src/main/res/font/${resource}.ttf"
-            curl --globoff --fail --silent --show-error --location "https://raw.githubusercontent.com/google/fonts/${FONT_REF}/ofl/${family}/OFL.txt" -o "licenses/fonts/${resource}-OFL.txt"
+            curl --globoff --fail --silent --show-error --location "https://raw.githubusercontent.com/google/fonts/${FONT_REF}/ofl/${family}/OFL.txt" -o "app/src/main/assets/font-licenses/${resource}-OFL.txt"
             test -s "app/src/main/res/font/${resource}.ttf"
           done <<'FONTS'
           vazirmatn|vazirmatn|Vazirmatn[wght].ttf
@@ -75,7 +75,7 @@ jobs:
           while IFS='|' read -r resource repository commit file; do
             echo "Downloading Persian family $resource"
             curl --globoff --fail --silent --show-error --location "https://raw.githubusercontent.com/${repository}/${commit}/dist/${file}" -o "app/src/main/res/font/${resource}.ttf"
-            curl --globoff --fail --silent --show-error --location "https://raw.githubusercontent.com/${repository}/${commit}/LICENSE" -o "licenses/fonts/${resource}-LICENSE.txt"
+            curl --globoff --fail --silent --show-error --location "https://raw.githubusercontent.com/${repository}/${commit}/LICENSE" -o "app/src/main/assets/font-licenses/${resource}-LICENSE.txt"
             test -s "app/src/main/res/font/${resource}.ttf"
           done <<'PERSIAN_FONTS'
           sahel|rastikerdar/sahel-font|81ea305068b028ce311807c574fef50f3d4e2c54|Sahel.ttf
