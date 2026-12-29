@@ -60,9 +60,9 @@ object StoryRenderer {
                 if (shadow) setShadowLayer(12f, 0f, 5f, 0x99000000.toInt())
             }
             val layoutAlignment = when (alignment) {
-                "چپ" -> Layout.Alignment.ALIGN_NORMAL
+                "چپ" -> Layout.Alignment.ALIGN_OPPOSITE
                 "وسط" -> Layout.Alignment.ALIGN_CENTER
-                else -> Layout.Alignment.ALIGN_OPPOSITE
+                else -> Layout.Alignment.ALIGN_NORMAL
             }
             val maxTextWidth = (width * 0.82f).toInt()
             val layout = StaticLayout.Builder.obtain(text, 0, text.length, paint, maxTextWidth)
