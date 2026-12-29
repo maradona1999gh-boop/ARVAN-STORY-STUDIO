@@ -1,41 +1,37 @@
 # ARVAN STORY STUDIO
 
-An offline-first Android story and typography editor.
+An offline-first Android story typography and image editor.
 
-## Product scope
+## Implemented in the current MVP
 
-ARVAN STORY STUDIO is an independent Android application. It is not part of ARVAN HOOK ENGINE.
+- Kotlin + Jetpack Compose Android application.
+- Dark navy / purple visual design.
+- Persian and English text entry with RTL-aware text rendering.
+- Live story preview.
+- Story (1080×1920), portrait post (1080×1350), and square (1080×1080) canvases.
+- Font presets: bold sans, serif, and monospace.
+- Text size, alignment, color, shadow, and outline controls.
+- Two-color gradient backgrounds and local gallery image backgrounds.
+- PNG and JPEG export through Android's document picker.
+- Local autosave of editing settings.
+- No account, server, cloud, ads, analytics, or Internet permission.
 
-The first release focuses on creating and exporting still-image designs. Video and animation are deferred to a later milestone.
+## Privacy and offline behavior
 
-## Core requirements
+The Android manifest intentionally does not declare `android.permission.INTERNET`. Editing, preview, and rendering are local. Gallery selection and file export use Android's system document interfaces.
 
-- Strict offline operation: no account, cloud sync, analytics, ads, remote APIs, or network dependency.
-- No Android `INTERNET` permission.
-- Kotlin and Jetpack Compose.
-- Persian, Arabic, and English text support, including right-to-left shaping and mixed-direction text.
-- Typography controls: font selection, color, gradients, outline, shadow, spacing, alignment, rotation, and opacity.
-- Backgrounds: solid colors, gradients, bundled assets, and local gallery images.
-- Layer-based editing for text, images, shapes, and stickers.
-- Local project persistence, autosave, undo/redo, and image export.
-- Initial export targets: PNG and JPEG, including 1080×1920 story, 1080×1080 square, and 1080×1350 portrait formats.
+## Build
 
-## Architecture
+GitHub Actions builds a debug APK on pushes to `main` and uploads it as an Actions artifact when the build succeeds.
 
-- Kotlin + Jetpack Compose for the application UI.
-- Dedicated canvas/rendering layer for composition and export.
-- Room for local project data and DataStore for preferences.
-- Storage Access Framework and MediaStore for local file access and export.
-- Bundled or locally imported fonts, templates, textures, and stickers.
+## Current release boundary
 
-## Milestones
+This repository currently contains a functional first MVP, not the full planned professional editor. The following items remain future work: arbitrary multi-layer editing, drag/resize/rotate handles, editable template packs, sticker library, user-imported font management, project-file export/import, undo/redo history, and animation/video export. These are not represented as implemented features.
 
-1. App foundation, design system, project model, editor shell, typography, backgrounds, and PNG/JPEG export.
-2. Layer management, image and sticker elements, transforms, and undo/redo.
-3. Editable template library and reusable brand assets.
-4. Advanced effects and performance optimization.
-5. Multi-page story projects, device testing, offline verification, and release APK.
+## Planned next milestones
 
-## Current status
-
-Repository setup and initial Android application scaffold are in progress. Build verification is pending.
+1. Layer-based canvas with selectable text/image/shape elements and transforms.
+2. Project files, named drafts, undo/redo, and reusable brand kits.
+3. Editable template and sticker libraries.
+4. Expanded typography, effects, and local font packs.
+5. Device testing, accessibility, performance tuning, and signed release APK.
