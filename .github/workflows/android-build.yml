@@ -71,6 +71,20 @@ jobs:
           tajawal|tajawal|Tajawal-Regular.ttf
           FONTS
 
+          # Classic Persian families from their original upstream repositories.
+          while IFS='|' read -r resource repository commit file; do
+            echo "Downloading Persian family $resource"
+            curl --globoff --fail --silent --show-error --location "https://raw.githubusercontent.com/${repository}/${commit}/dist/${file}" -o "app/src/main/res/font/${resource}.ttf"
+            curl --globoff --fail --silent --show-error --location "https://raw.githubusercontent.com/${repository}/${commit}/LICENSE" -o "licenses/fonts/${resource}-LICENSE.txt"
+            test -s "app/src/main/res/font/${resource}.ttf"
+          done <<'PERSIAN_FONTS'
+          sahel|rastikerdar/sahel-font|81ea305068b028ce311807c574fef50f3d4e2c54|Sahel.ttf
+          samim|rastikerdar/samim-font|ee3ab5791d96818e0311d82e43a4887a059507e4|Samim.ttf
+          shabnam|rastikerdar/shabnam-font|5283d80e0118d9d4439b1208e9b912588e563d06|Shabnam.ttf
+          gandom|rastikerdar/gandom-font|71fefea52f5b90616d227ff5c084b34c0e8c5c65|Gandom.ttf
+          tanha|rastikerdar/tanha-font|bd6f121ec33899e5b180c9fbdfff8e0b7bff8b55|Tanha.ttf
+          PERSIAN_FONTS
+
       - name: Build debug APK
         run: gradle assembleDebug
 
